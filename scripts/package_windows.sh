@@ -71,7 +71,8 @@ TI-89 IDE for Windows
 2. Start ti89-ide.exe.
 3. Open an example from projets\exemples, press F5 to run it, F6 to debug it.
 
-Sending to a real calculator (USB) needs TiLP for Windows and its USB driver.
+Sending and transferring with a real calculator (USB) needs the WinUSB driver installed
+with Zadig (https://zadig.akeo.ie/) on "TI-89 Titanium" (it replaces TI's driver).
 Source code, documentation: https://github.com/JC-Toussaint/ti89-ide
 TXT
 

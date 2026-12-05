@@ -19,38 +19,12 @@ FILE_EXTS = (".89z", ".89p", ".89s", ".89e", ".89f", ".89t", ".89l", ".89m", ".8
              ".89x", ".89y", ".89a", ".89i", ".89g", ".89d", ".89k")
 
 
-def is_wsl():
-    try:
-        with open("/proc/version") as f:
-            return "microsoft" in f.read().lower()
-    except OSError:
-        return False
-
-
 def prepare_usb(progress):
-    """Under WSL: the calculator shared with Linux by usbipd, and accessible."""
-    if os.name == "nt" or not is_wsl():
-        return
-    dev = realcalc.wsl_device()
-    if dev is None:
-        busid, state = realcalc.usbipd_state()
-        if busid is None:
-            raise tilink.TiError(state)
-        progress(f"Sharing USB port {busid} with WSL…")
-        err = realcalc.usbipd_attach()
-        if err:
-            raise tilink.TiError(err)
-        for _ in range(50):
-            dev = realcalc.wsl_device()
-            if dev:
-                break
-            time.sleep(0.1)
-        if dev is None:
-            raise tilink.TiError("the calculator does not show up in WSL after sharing")
-    if not os.access(dev, os.R_OK | os.W_OK):
-        raise tilink.TiError("no permission on the USB device. Once, in the terminal:\n  "
-                             + realcalc.udev_install_command()
-                             + "\nthen unplug and plug the calculator back in.")
+    """Under WSL: the calculator shared with Linux (usbipd) and accessible (realcalc)."""
+    try:
+        realcalc.prepare_usb(progress)
+    except realcalc.SendError as e:
+        raise tilink.TiError(str(e))
 
 
 def size_text(n):

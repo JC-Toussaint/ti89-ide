@@ -73,8 +73,8 @@ TI-89 IDE for Linux
 
 Built on Ubuntu 24.04 (x86_64): needs glibc 2.38 or later (Ubuntu 24.04+, Debian 13+,
 Fedora 39+...). Older systems: install from the sources instead.
-Sending to a real calculator (USB) needs the TI link libraries (libticalcs2,
-libticables2, libtifiles2, e.g. from the tilp2 package).
+Sending and transferring with a real calculator (USB) needs libusb-1.0 (present on most
+systems); on WSL, usbipd-win and a udev rule (see the README of the project).
 Source code, documentation: https://github.com/JC-Toussaint/ti89-ide
 TXT
 

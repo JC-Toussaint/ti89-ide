@@ -30,7 +30,8 @@ emulator, debug it at source level, and send it to the real calculator over USB.
   - assembly: step by instruction, step over `jsr`/`bsr` and AMS ROM calls; the
     Variables tab shows labelled data (`dc.b`/`dc.w`/`ds`, `.byte`/`.word`/`.asciz`...)
     read from memory, and the `equ` constants.
-- **Send to the real TI-89 Titanium** over the direct USB cable (libticalcs, usbipd on WSL).
+- **Send to the real TI-89 Titanium** over the direct USB cable, and transfer files both
+  ways (TI's DUSB protocol in Python with pyusb; usbipd on WSL).
 - Examples in `projets/exemples/`: graphics, grayscale, a rotating 3D cube and two small
   games.
 
@@ -52,9 +53,9 @@ so every run starts from a clean state.
 
 - Linux or WSL 2 (tested on Ubuntu 24.04 / WSL 2 with WSLg)
 - `python3` with `tkinter`, `gcc`, `make`, `git`, `patch`, `bzip2`
-- To send programs to a real calculator: the TI link libraries
-  (`libticalcs2`, `libticables2`, `libtifiles2`, e.g. installed with the `tiemu` or `tilp2`
-  packages) and, on WSL, [usbipd-win](https://github.com/dorssel/usbipd-win)
+- To use a real calculator: `libusb-1.0` (present on most systems; pyusb is installed by
+  `scripts/setup.sh`) and, on WSL, [usbipd-win](https://github.com/dorssel/usbipd-win)
+  (see *Using a real calculator from WSL* below)
 - **Your own TI-89 Titanium ROM image** (see below)
 
 ## Installation
@@ -110,7 +111,9 @@ scripts/package_windows.sh          # dist-windows/ti89-ide-windows.zip
 ```
 
 Notes: the Windows toolchain is 32-bit (GCC 4.1.2 crashes as a 64-bit Windows program);
-sending to a real calculator on Windows uses TiLP for Windows and its USB driver.
+to use a real calculator on Windows, install the WinUSB driver on it with
+[Zadig](https://zadig.akeo.ie/) (it replaces TI's driver: TI Connect no longer sees the
+calculator; the IDE then talks to it directly, TiLP is not needed).
 
 ## Usage
 
