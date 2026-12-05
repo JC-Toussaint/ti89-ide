@@ -24,7 +24,12 @@ find "$BUILD" -name "__pycache__" -prune -exec rm -rf {} +
 
 echo "=== Python environment (Windows)"
 cd /mnt/c
-[ -f "$(wslpath -u "$VENV")/Scripts/python.exe" ] || cmd.exe /c "py -3 -m venv $VENV"
+# (re)create the venv if it is missing or damaged (Windows may clean %TEMP%)
+UVENV="$(wslpath -u "$VENV")"
+if [ ! -f "$UVENV/Scripts/python.exe" ] || [ ! -f "$UVENV/pyvenv.cfg" ]; then
+  rm -rf "$UVENV"
+  cmd.exe /c "py -3 -m venv $VENV"
+fi
 cmd.exe /c "$VENV\\Scripts\\python.exe -m pip install --quiet pyinstaller pyelftools pillow pyusb libusb-package"
 
 echo "=== PyInstaller"
