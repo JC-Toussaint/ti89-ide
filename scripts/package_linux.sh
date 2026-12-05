@@ -24,7 +24,7 @@ find "$BUILD" -name "__pycache__" -prune -exec rm -rf {} +
 
 echo "=== Python environment"
 [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
-"$VENV/bin/pip" install --quiet pyinstaller pyelftools pillow
+"$VENV/bin/pip" install --quiet pyinstaller pyelftools pillow pyusb
 
 echo "=== PyInstaller"
 cd "$BUILD"

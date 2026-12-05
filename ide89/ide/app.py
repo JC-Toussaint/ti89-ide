@@ -471,6 +471,12 @@ class IdeApp:
                       command=lambda: self.toggle_breakpoint(
                           int(self.editor.text.index("insert").split(".")[0])))
         bar.add_cascade(label="Debug", menu=d)
+        c = tk.Menu(bar, **mopts)
+        c.add_command(label="Transfer (Transfer folder ⇄ TI-89)…", accelerator="Ctrl+Shift+T",
+                      command=self.open_calc_window)
+        c.add_command(label="Send Program to TI-89", accelerator="Ctrl+T",
+                      command=self.send_to_calc)
+        bar.add_cascade(label="Calculator", menu=c)
         h = tk.Menu(bar, **mopts)
         h.add_command(label="Basic89 Help", accelerator="F1", command=self.show_help)
         h.add_command(label="Basic89 Index", command=lambda: self._show_help_entry(None))
@@ -494,6 +500,7 @@ class IdeApp:
         r.bind("<Control-o>", lambda e: self.open_dialog())
         r.bind("<Control-n>", lambda e: self.new_file())
         r.bind("<Control-t>", lambda e: self.send_to_calc())
+        r.bind("<Control-T>", lambda e: self.open_calc_window())
 
     # ------------------------------------------------------------ fichiers
     def _load_config(self):
@@ -827,6 +834,16 @@ class IdeApp:
         self._set_status("Program stopped; calculator reset to the Home screen.")
 
     # ------------------------------------------------------------ vraie calculatrice
+    def open_calc_window(self):
+        """Transfers between the Transfer folder and a real TI-89 Titanium."""
+        from .calcwin import CalculatorWindow
+        w = getattr(self, "calc_window", None)
+        if w is not None and w.winfo_exists():
+            w.deiconify()
+            w.lift()
+            return
+        self.calc_window = CalculatorWindow(self)
+
     def send_to_calc(self):
         if self.building or getattr(self, "sending", False):
             return

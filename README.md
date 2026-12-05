@@ -163,6 +163,13 @@ python -m ide.tilink screenshot          # -> Transfer/ecran_YYYYMMDD_HHMMSS.png
 python -m ide.tilink infos               # OS, free memory, batteries, clock
 ```
 
+In the IDE, *Calculator > Transfer…* (Ctrl+Shift+T) opens a window with the Transfer
+folder on the left and the calculator's folders, variables and Flash applications on the
+right: **Send →** and **← Receive** the selected items (or double-click them), **Back up
+all** (optionally with the Flash applications), **Screen** (shown and saved as PNG),
+**Infos** (OS, free memory, batteries, clock). Transfers run in the background with a
+progress bar; on WSL the calculator is shared with Linux automatically (usbipd).
+
 The **Transfer** folder, at the root of the project, holds the files exchanged with the
 calculator, sorted by calculator folder. It is not committed (`.gitignore`): it is your
 own data.
