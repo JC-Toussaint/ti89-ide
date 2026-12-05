@@ -132,27 +132,44 @@ Click the calculator screen to type on the TI-89 keyboard; click the editor to g
 keyboard back. Program names must follow TI-89 rules (8 characters max., not a
 built-in command name such as `graph`).
 
-### Sending to a real calculator from WSL
+### Using a real calculator from WSL (first time)
 
-Once, with the calculator plugged in and turned on:
+The calculator is plugged into Windows; WSL reaches it through
+[usbipd-win](https://github.com/dorssel/usbipd-win). Two steps, **once**, with the
+calculator plugged in and turned on:
 
-1. in an **administrator** PowerShell: `usbipd bind --hardware-id 0451:e004`
-2. in WSL, allow your user to access the device:
+1. In an **administrator** PowerShell, share the calculator with WSL:
+   ```
+   usbipd bind --hardware-id 0451:e004
+   ```
+2. In WSL, give your user the right to use the USB device (by default only root can write
+   to it):
    ```sh
    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="0451", ATTR{idProduct}=="e004", MODE="0666"' \
      | sudo tee /etc/udev/rules.d/70-ti89titanium.rules
    sudo udevadm control --reload-rules && sudo udevadm trigger
    ```
+   With systemd in WSL (`[boot] systemd=true` in `/etc/wsl.conf`, the default on recent
+   Ubuntu), `udevadm trigger` applies the rule at once, without unplugging the calculator.
 
-The IDE then attaches the calculator to WSL by itself (`usbipd attach`) when you send a program.
+Afterwards the IDE attaches the calculator to WSL by itself (`usbipd attach`) each time
+you send a program or open the Transfer window.
+
+| Message | Cause, what to do |
+|---|---|
+| *usbipd-win is not installed on Windows* | install usbipd-win on Windows |
+| *calculator not detected by Windows* | cable, calculator turned on |
+| *the calculator is not shared with WSL yet* | step 1 (`usbipd bind`, administrator PowerShell) |
+| *no permission on the USB device* | step 2 (udev rule). Check with `ls -l /dev/bus/usb/*/*`: the calculator's line must read `crw-rw-rw-` |
 
 ### Transfers with the calculator (Transfer folder)
 
 `ide89/ide/tilink.py` talks to the TI-89 Titanium over the direct USB cable with TI's
 DUSB protocol, in Python (pyusb + libusb: `pip install pyusb`, plus `libusb-package` on
-Windows, where the calculator needs the WinUSB driver installed with Zadig). On WSL, share
-the calculator first (`usbipd attach --wsl --hardware-id 0451:e004`, see above). From the
-`ide89` folder:
+Windows, where the calculator needs the WinUSB driver installed with Zadig). On WSL, do
+the two first-time steps above; on the command line, share the calculator first
+(`usbipd attach --wsl --hardware-id 0451:e004` in PowerShell; the IDE does it by itself).
+From the `ide89` folder:
 
 ```sh
 python -m ide.tilink dir                 # variables and applications of the calculator
