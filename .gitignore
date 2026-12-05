@@ -11,6 +11,9 @@
 /tigccsrc/
 /Doc/
 
+# Files exchanged with your calculator (ide/tilink.py): your own data, never committed
+/Transfer/
+
 # Build outputs
 *.89z
 *.89p

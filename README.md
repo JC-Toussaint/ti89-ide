@@ -146,6 +146,27 @@ Once, with the calculator plugged in and turned on:
 
 The IDE then attaches the calculator to WSL by itself (`usbipd attach`) when you send a program.
 
+### Transfers with the calculator (Transfer folder)
+
+`ide89/ide/tilink.py` talks to the TI-89 Titanium over the direct USB cable with TI's
+DUSB protocol, in Python (pyusb + libusb: `pip install pyusb`, plus `libusb-package` on
+Windows, where the calculator needs the WinUSB driver installed with Zadig). On WSL, share
+the calculator first (`usbipd attach --wsl --hardware-id 0451:e004`, see above). From the
+`ide89` folder:
+
+```sh
+python -m ide.tilink dir                 # variables and applications of the calculator
+python -m ide.tilink get score meteor    # -> Transfer/main/score.89y, Transfer/main/meteor.89z
+python -m ide.tilink get --all           # -> Transfer/sauvegarde_YYYYMMDD_HHMMSS/main/...
+python -m ide.tilink send ../Transfer/main/meteor.89z
+python -m ide.tilink screenshot          # -> Transfer/ecran_YYYYMMDD_HHMMSS.png
+python -m ide.tilink infos               # OS, free memory, batteries, clock
+```
+
+The **Transfer** folder, at the root of the project, holds the files exchanged with the
+calculator, sorted by calculator folder. It is not committed (`.gitignore`): it is your
+own data.
+
 ## Basic89 (prototype)
 
 **Basic89** is a structured BASIC in the spirit of QuickBASIC, made for the TI-89 Titanium.
